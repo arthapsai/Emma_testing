@@ -4,6 +4,12 @@ const layer = id => canvas.querySelector(`[data-node-id="4606:${id}"]`);
 const fallingLeaf = layer('19675');
 const driedLeaves = layer('19674');
 const pattern = layer('19626');
+const logo = layer('19676');
+const logoImage = logo.querySelector('#written-logo');
+const logoStrokes = [...logo.querySelectorAll('[data-write]')].map(stroke => ({
+  stroke,
+  range: stroke.dataset.write.split(' ').map(Number),
+}));
 const people = [
   {element: layer('19668'), distance: 120},
   {element: layer('19669'), distance: 145},
@@ -63,12 +69,28 @@ function paintFallingLeaf() {
   fallingLeaf.style.transform = `translate(${x}px, ${y}px) rotate(${angle}deg) scale(${size})`;
 }
 
+function paintLogo() {
+  const top = logo.offsetTop * canvasScale - scrollY;
+  const progress = reducedMotion.matches ? 1 : clamp((0.94 - top / innerHeight) / 0.48);
+  if (progress === 1) {
+    logoImage.removeAttribute('mask');
+    return;
+  }
+  for (const {stroke, range: [start, end]} of logoStrokes) {
+    const drawn = clamp((progress - start) / (end - start));
+    stroke.style.visibility = drawn === 0 ? 'hidden' : 'visible';
+    stroke.style.strokeDashoffset = 1 - drawn;
+  }
+  logoImage.setAttribute('mask', 'url(#logo-writing-mask)');
+}
+
 let pending = false;
 function paint() {
   pending = false;
   paintHarvesting();
   paintPattern();
   paintFallingLeaf();
+  paintLogo();
 }
 
 function schedule() {
