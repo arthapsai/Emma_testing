@@ -112,7 +112,7 @@ img { vertical-align:middle }
 .layer-101 { transform:translateX(-50%);position:absolute;bottom:15.81%;left:50%;top:81.4%;width:954px }
 .layer-102 { position:absolute;height:975px;left:-1px;top:-20px;width:1444px }
 .layer-103 { position:absolute;display:contents;left:-425px;top:0 }
-.layer-104 { position:absolute;filter:blur(7.5px);inset:2.02% -42.81% -18.01% -28.99%;mask-mode:alpha;mask-composite:intersect;mask-clip:no-clip;mask-repeat:no-repeat;mask-position:-106.363px -119.697px;mask-size:2668.049px 1175px }
+.layer-104 { position:absolute;inset:2.02% -42.81% -18.01% -28.99%;mask-mode:alpha;mask-composite:intersect;mask-clip:no-clip;mask-repeat:no-repeat;mask-position:-106.363px -119.697px;mask-size:2668.049px 1175px }
 .layer-105 { position:absolute;height:90.15%;left:0;max-width:none;top:-0.01%;width:103.03% }
 .layer-106 { position:absolute;bottom:0;height:7448px;left:0;pointer-events:none;top:-1px }
 .layer-107 { align-content:stretch;display:flex;flex-direction:column;align-items:center;pointer-events:auto;padding-inline:120px;padding-block:30px;position:sticky;top:0;width:1441px }
