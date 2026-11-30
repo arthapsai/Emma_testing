@@ -139,6 +139,8 @@ img { vertical-align:middle }
 [data-node-id="4606:19632"] img + div { z-index:2; mix-blend-mode:color-burn; opacity:.86 }
 [data-node-id="4606:19634"] { opacity:.85 }
 [data-node-id="4606:19668"], [data-node-id="4606:19669"] { translate:0 var(--drift,0px) }
+[data-node-id="4606:19635"] { overflow:hidden }
+[data-node-id="4606:19635"] img { transform:translateY(var(--hill-drift,0px)) scale(1.1); transform-origin:center bottom }
 [data-node-id="4606:19638"], [data-node-id="4606:19639"], [data-node-id="4606:19640"] { transform-origin:left center }
 [data-node-id="4606:19626"] { transform:scaleY(var(--pattern-flow,1)); transform-origin:center top }
 [data-node-id="4606:19654"] :is(.layer-78,.layer-81,.layer-83,.layer-85,.layer-86,.layer-87,.layer-88) {

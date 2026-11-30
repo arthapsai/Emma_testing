@@ -4,6 +4,7 @@ const layer = id => canvas.querySelector(`[data-node-id="4606:${id}"]`);
 const fallingLeaf = layer('19675');
 const driedLeaves = layer('19674');
 const pattern = layer('19626');
+const hills = layer('19635');
 const logo = layer('19676');
 const logoImage = logo.querySelector('#written-logo');
 const logoStrokes = [...logo.querySelectorAll('[data-write]')].map(stroke => ({
@@ -11,8 +12,8 @@ const logoStrokes = [...logo.querySelectorAll('[data-write]')].map(stroke => ({
   range: stroke.dataset.write.split(' ').map(Number),
 }));
 const people = [
-  {element: layer('19668'), distance: 120},
-  {element: layer('19669'), distance: 145},
+  {element: layer('19668'), distance: 255},
+  {element: layer('19669'), distance: 300},
 ];
 const trays = [
   {element: layer('19640'), focusY: 1810, range: 153},
@@ -29,22 +30,26 @@ function paintHarvesting() {
     const height = element.offsetHeight * canvasScale;
     const progress = clamp((innerHeight - top) / (innerHeight + height));
     const offset = distance * Math.sin(progress * Math.PI) * (1 - 2 * progress);
-    element.style.setProperty('--drift', reducedMotion.matches ? '0px' : `${offset * 2}px`);
+    // Keep the cutout close to the seam as it leaves the scene.
+    const drift = offset >= 0 ? offset * 2 : offset * 0.65;
+    element.style.setProperty('--drift', reducedMotion.matches ? '0px' : `${drift}px`);
   }
   const focusY = (scrollY + innerHeight * 0.49) / canvasScale;
   for (const {element, focusY: trayY, range} of trays) {
     const proximity = 1 - clamp(Math.abs(focusY - trayY) / range);
     const highlight = reducedMotion.matches ? 0 : ease(proximity);
     const growth = 0.075 * highlight;
-    element.style.transform = `translateX(${-element.offsetWidth * growth}px) scale(${1 + growth})`;
+    element.style.transform = `translate(${-element.offsetWidth * growth}px, ${-78 * highlight}px) scale(${1 + growth})`;
   }
 }
 
 function paintPattern() {
+  const progress = ease(clamp(scrollY / Math.max(1, 1350 * canvasScale)));
+  hills.style.setProperty('--hill-drift', reducedMotion.matches ? '0px' : `${100 * progress}px`);
   const top = pattern.offsetTop * canvasScale - scrollY;
   const distance = Math.max(1, Math.min(innerHeight * 0.74, pattern.offsetHeight * canvasScale));
   const reveal = reducedMotion.matches ? 1 : ease(clamp((innerHeight - top) / distance));
-  pattern.style.setProperty('--pattern-flow', 0.44 + reveal * 0.56);
+  pattern.style.setProperty('--pattern-flow', 0.29 + reveal * 0.71);
 }
 
 function paintFallingLeaf() {
