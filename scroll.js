@@ -16,9 +16,9 @@ const people = [
   {element: layer('19669'), distance: 300},
 ];
 const trays = [
-  {element: layer('19640'), focusY: 1810, range: 153},
-  {element: layer('19639'), focusY: 2020, range: 165},
-  {element: layer('19638'), focusY: 2450, range: 180},
+  {element: layer('19640'), focusY: 1810, range: 190},
+  {element: layer('19639'), focusY: 2020, range: 210},
+  {element: layer('19638'), focusY: 2450, range: 230},
 ];
 let canvasScale = 1;
 const clamp = value => Math.max(0, Math.min(1, value));
@@ -38,8 +38,8 @@ function paintHarvesting() {
   for (const {element, focusY: trayY, range} of trays) {
     const proximity = 1 - clamp(Math.abs(focusY - trayY) / range);
     const highlight = reducedMotion.matches ? 0 : ease(proximity);
-    const growth = 0.075 * highlight;
-    element.style.transform = `translate(${-element.offsetWidth * growth}px, ${-78 * highlight}px) scale(${1 + growth})`;
+    const growth = 0.035 * highlight;
+    element.style.transform = `translate(${-element.offsetWidth * growth}px, ${-18 * highlight}px) scale(${1 + growth})`;
   }
 }
 
