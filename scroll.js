@@ -71,9 +71,7 @@ function paintFallingLeaf() {
 
 function paintLogo() {
   const top = logo.offsetTop * canvasScale - scrollY;
-  const start = innerHeight * 0.94;
-  const height = logo.offsetHeight * canvasScale;
-  const progress = reducedMotion.matches ? 1 : clamp((start - top) / (start + height));
+  const progress = reducedMotion.matches ? 1 : clamp((0.94 - top / innerHeight) / 0.48);
   if (progress === 1) {
     logoImage.removeAttribute('mask');
     return;
